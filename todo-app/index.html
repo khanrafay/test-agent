@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Todo list</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Todo list</h1>
+
+      <form id="add-form" class="add-form" autocomplete="off" novalidate>
+        <label class="visually-hidden" for="new-task">New task</label>
+        <input id="new-task" type="text" placeholder="What needs doing?" aria-describedby="add-error">
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p id="add-error" class="error" role="alert"></p>
+      <p id="storage-note" class="error" role="status"></p>
+      <div id="notice" class="notice" role="group" aria-label="Unsaved edits" tabindex="-1" hidden>
+        <div id="notice-messages" role="status"></div>
+        <button id="dismiss-notice" type="button">Dismiss</button>
+      </div>
+
+      <section class="card" aria-label="Tasks">
+        <div class="filters" role="group" aria-label="Show tasks">
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="active">Active</button>
+          <button type="button" data-filter="completed">Completed</button>
+        </div>
+        <ul id="tasks"></ul>
+        <p id="empty" class="empty"></p>
+        <div class="footer">
+          <span id="remaining" role="status"></span>
+          <button id="clear-completed" type="button">Clear completed</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

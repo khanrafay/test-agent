@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drama List</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Drama List</h1>
+        <p>Every task is a star. Ignore them at your peril.</p>
+      </header>
+
+      <form id="add-form" novalidate>
+        <label for="task-text">Who takes the stage next?</label>
+        <div class="add-row">
+          <input id="task-text" type="text" autocomplete="off" placeholder="Water the plants"
+            aria-describedby="add-error">
+          <button id="add-button" type="submit">Add task</button>
+        </div>
+        <p id="add-error" class="error" role="alert"></p>
+      </form>
+
+      <p id="storage-note" class="note" role="status"></p>
+
+      <section aria-labelledby="cast-heading">
+        <div class="cast-header">
+          <h2 id="cast-heading">Tonight's cast</h2>
+          <p id="remaining"></p>
+        </div>
+        <p id="empty">The stage is empty. The silence is unbearable. Add a task.</p>
+        <ul id="tasks" role="list"></ul>
+      </section>
+
+      <p id="announcer" class="visually-hidden" role="status"></p>
+      <noscript>The divas refuse to perform without JavaScript.</noscript>
+    </main>
+
+    <script src="drama.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
